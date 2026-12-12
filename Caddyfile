@@ -1,0 +1,12 @@
+# TLS automático y estáticos servidos por Caddy.
+# /media/ NO se expone: los archivos se entregan desde Django tras verificar permisos.
+{$LARI_DOMINIO} {
+	encode gzip
+
+	handle_path /static/* {
+		root * /srv/static
+		file_server
+	}
+
+	reverse_proxy web:8000
+}

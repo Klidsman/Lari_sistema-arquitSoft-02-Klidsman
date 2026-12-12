@@ -1,0 +1,94 @@
+# Despliegue de producción en una sola VM.
+# Uso: copiar .env.ejemplo a .env, completar los valores y ejecutar scripts/desplegar.sh.
+# Solo Caddy publica puertos; web, worker, db y redis quedan en la red interna.
+
+x-app: &app
+  build: .
+  env_file: ${LARI_ENV_FILE:-.env}
+  environment:
+    DJANGO_SETTINGS_MODULE: config.settings.prod
+    DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+    REDIS_URL: redis://redis:6379/0
+    CELERY_BROKER_URL: redis://redis:6379/0
+    CELERY_RESULT_BACKEND: redis://redis:6379/0
+    REDIS_NOTIFICACIONES_URL: redis://redis:6379/0
+  depends_on:
+    db:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+  restart: unless-stopped
+
+services:
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      LARI_DOMINIO: ${LARI_DOMINIO}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - estaticos:/srv/static:ro
+      - caddy_datos:/data
+    depends_on:
+      web:
+        condition: service_healthy
+
+  web:
+    <<: *app
+    volumes:
+      - media:/app/media
+      - estaticos:/app/staticfiles
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import os,urllib.request as u;h=os.environ['ALLOWED_HOSTS'].split(',')[0];r=u.Request('http://127.0.0.1:8000/healthz/',headers={'Host':h,'X-Forwarded-Proto':'https'});u.urlopen(r,timeout=5)"
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  worker:
+    <<: *app
+    command: celery -A config worker -Q correo,general -l info --concurrency=2
+    volumes:
+      - media:/app/media
+
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - pgdatos:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  redis:
+    image: redis:7
+    restart: unless-stopped
+    # AOF conserva las tareas pendientes tras un reinicio; noeviction nunca descarta mensajes.
+    command: redis-server --appendonly yes --appendfsync everysec --maxmemory-policy noeviction
+    volumes:
+      - redisdatos:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+volumes:
+  pgdatos:
+  redisdatos:
+  media:
+  estaticos:
+  caddy_datos:
