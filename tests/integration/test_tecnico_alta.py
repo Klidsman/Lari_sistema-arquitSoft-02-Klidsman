@@ -2,7 +2,7 @@
 
 import pytest
 
-from acceso.models import Rol, Usuario
+from acceso.models import Usuario
 from auditoria.models import RegistroCambio
 from tecnicos.models import Tecnico
 from tecnicos.services import (

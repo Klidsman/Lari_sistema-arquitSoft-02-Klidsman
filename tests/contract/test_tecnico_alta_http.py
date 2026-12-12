@@ -3,7 +3,6 @@
 import pytest
 from django.urls import reverse
 
-from acceso.models import Rol, Usuario
 from tecnicos.models import Tecnico
 
 

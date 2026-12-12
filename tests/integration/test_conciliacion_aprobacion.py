@@ -5,7 +5,6 @@ from django.utils import timezone
 
 from auditoria.models import RegistroCambio
 from conciliaciones.models import (
-    DiferenciaSerie,
     EstadoConciliacion,
     TipoDiferenciaSerie,
 )

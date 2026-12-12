@@ -1,0 +1,9 @@
+# Hooks locales: instalar con `pre-commit install`.
+# Solo se ejecuta Ruff; el formateo completo del repositorio queda como deuda
+# aparte para no mezclarlo con cambios funcionales.
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      - id: ruff
+        args: [--fix]

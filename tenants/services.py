@@ -3,8 +3,8 @@
 from django.db import IntegrityError, transaction
 from django.db.models import F
 
-from auditoria.services import registrar_cambio
 from acceso.models import Rol, Usuario
+from auditoria.services import registrar_cambio
 
 from .models import Almacen, Region, Tenant
 

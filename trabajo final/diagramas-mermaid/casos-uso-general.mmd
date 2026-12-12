@@ -1,0 +1,45 @@
+%% Casos de uso generales de Lari.
+%% Mermaid no tiene UML de casos de uso: se aproxima con flowchart.
+flowchart LR
+    Admin(["Administrador de plataforma"])
+    Tenant(["Cuenta del tenant"])
+    Almacen(["Responsable de almacén"])
+
+    subgraph Plataforma["Administración de la plataforma"]
+        A1(["Gestionar regiones y almacenes"])
+        A2(["Gestionar tenants y cuentas"])
+        A3(["Suspender o reactivar tenant"])
+        A4(["Consultar auditoría"])
+    end
+
+    subgraph Catalogo["Catálogo y técnicos"]
+        C1(["Gestionar materiales"])
+        C2(["Gestionar técnicos"])
+    end
+
+    subgraph Operacion["Operación del tenant"]
+        O1(["Cargar stock inicial"])
+        O2(["Registrar recojo"])
+        O3(["Crear y enviar solicitud de asignación"])
+        O4(["Solicitar traspaso entre técnicos"])
+        O5(["Registrar consumo por orden"])
+        O6(["Registrar devolución o baja"])
+    end
+
+    subgraph Cierre["Cierre y reportes"]
+        R1(["Generar corte mensual"])
+        R2(["Exportar auditoría o conciliación"])
+    end
+
+    subgraph Bandeja["Bandeja del almacén"]
+        W1(["Revisar solicitudes pendientes"])
+        W2(["Confirmar o rechazar envío"])
+        W3(["Confirmar o rechazar traspaso"])
+    end
+
+    Admin --> A1 & A2 & A3 & A4
+    Admin --> C1
+    Admin --> R1 & R2
+    Tenant --> C2 & O1 & O2 & O3 & O4 & O5 & O6
+    Tenant --> R1 & R2
+    Almacen --> C1 & W1 & W2 & W3

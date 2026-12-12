@@ -1,0 +1,24 @@
+# Fuera de la imagen: secretos, entornos locales, datos y documentación.
+.git
+.github
+.venv
+.env
+.env.*
+!.env.ejemplo
+.agents
+.opencode
+.specify
+.vscode
+.pytest_cache
+.coverage
+__pycache__
+**/__pycache__
+media
+staticfiles
+docs
+05-especificaciones
+06-plan-implementacion
+03-reglas-de-dominio
+04-contratos
+tests
+*.md

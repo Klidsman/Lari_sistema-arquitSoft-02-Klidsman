@@ -9,6 +9,7 @@ from django.db import close_old_connections, connection
 from django.utils import timezone
 
 from acceso.models import Usuario
+from logistica_inversa.models import BajaEquipo, Devolucion
 from logistica_inversa.services import (
     BajaNoEncontrada,
     NoEncontrado,
@@ -17,7 +18,6 @@ from logistica_inversa.services import (
     registrar_baja_equipo,
     registrar_devolucion,
 )
-from logistica_inversa.models import BajaEquipo, Devolucion
 from series.models import EstadoSerie, Serie
 from stock.models import StockGeneral, StockTecnico
 

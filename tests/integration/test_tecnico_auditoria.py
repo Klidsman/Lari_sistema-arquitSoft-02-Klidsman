@@ -4,7 +4,6 @@ import pytest
 
 from acceso.models import Usuario
 from auditoria.models import RegistroCambio
-from tenants.models import Tenant
 from tecnicos.models import Tecnico
 from tecnicos.services import (
     actualizar_tecnico,
@@ -12,6 +11,7 @@ from tecnicos.services import (
     desactivar_tecnico,
     reactivar_tecnico,
 )
+from tenants.models import Tenant
 
 
 def _eventos(tecnico):
@@ -75,7 +75,6 @@ def Tecnico_objects_exists(nif):
 
 @pytest.mark.django_db
 def test_auditoria_se_conserva_al_desactivar_cuenta(tenant, tecnico, usuario_tenant):
-    from django.test import Client
 
     desactivar_tecnico(tecnico, usuario_tenant)
     Usuario.objects.filter(pk=usuario_tenant.pk).update(

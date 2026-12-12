@@ -1,6 +1,6 @@
 """Reportes mensuales: cortes, merma y exportaciones."""
 
-from datetime import date, datetime
+from datetime import UTC, date, datetime
 from decimal import Decimal
 
 import openpyxl
@@ -11,7 +11,6 @@ from asignaciones.models import EstadoSolicitud, LineaAsignacion, SolicitudAsign
 from auditoria.models import RegistroCambio
 from conciliaciones.models import Conciliacion
 from logistica_inversa.models import Devolucion, LineaDevolucion
-from reportes.models import CorteMensual
 from reportes.services import (
     CorteExistente,
     CorteNoExiste,
@@ -234,7 +233,7 @@ def test_exportar_auditoria_solo_del_tenant(
 def test_exportar_conciliacion_global_y_tenant(
     usuario_admin, usuario_tenant, tenant, almacen
 ):
-    Conciliacion.objects.create(
+    conciliacion = Conciliacion.objects.create(
         tenant=tenant,
         region=tenant.region,
         archivo_nombre="reporte.xlsx",
@@ -243,6 +242,10 @@ def test_exportar_conciliacion_global_y_tenant(
         huella_stock="b" * 64,
         creado_por=usuario_tenant,
         ajustes_aplicados=3,
+    )
+    # auto_now_add fija la fecha al crear: se mueve al mes exportado para no depender de la fecha actual.
+    Conciliacion.objects.filter(pk=conciliacion.pk).update(
+        fecha_carga=datetime(ANIO, MES, 15, 12, 0, tzinfo=UTC)
     )
     archivo = exportar_conciliacion(tenant, MES, ANIO, usuario_tenant)
     libro = openpyxl.load_workbook(__import__("io").BytesIO(archivo.contenido))

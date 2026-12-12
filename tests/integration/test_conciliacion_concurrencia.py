@@ -1,7 +1,6 @@
 """Concurrencia de la aprobación de conciliaciones."""
 
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date
 from threading import Barrier
 
 import pytest

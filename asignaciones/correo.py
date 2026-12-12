@@ -8,8 +8,8 @@ las tareas y las vistas.
 from .almacen_services import (
     encolar_envio_solicitud,
     envio_definitivo_fallido,
-    programar_envio_solicitud,
     procesar_envio_solicitud,
+    programar_envio_solicitud,
     registrar_fallo_programacion,
 )
 

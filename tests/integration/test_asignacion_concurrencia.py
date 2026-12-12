@@ -7,7 +7,7 @@ import pytest
 from django.db import connections
 
 from asignaciones.models import EstadoSolicitud, LineaAsignacion, SolicitudAsignacion
-from asignaciones.services import crear_y_enviar_solicitud, generar_excel_solicitud
+from asignaciones.services import crear_y_enviar_solicitud
 from series.models import EstadoSerie
 
 

@@ -3,7 +3,7 @@
 import pytest
 from django.urls import reverse
 
-from asignaciones import almacen_views, notificaciones
+from asignaciones import almacen_views
 
 
 @pytest.mark.django_db

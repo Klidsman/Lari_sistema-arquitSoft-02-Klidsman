@@ -15,6 +15,7 @@ from tecnicos.models import Tecnico
 from . import services
 from .models import EstadoSolicitud
 
+
 def _respuesta(mensaje, status):
     return HttpResponse(
         mensaje,

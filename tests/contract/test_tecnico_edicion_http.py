@@ -3,8 +3,6 @@
 import pytest
 from django.urls import reverse
 
-from tecnicos.models import Tecnico
-
 
 @pytest.mark.django_db
 def test_editar_nombre(cliente_tenant, tecnico):

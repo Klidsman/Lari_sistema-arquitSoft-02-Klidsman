@@ -7,7 +7,6 @@ from django.test import Client
 from django.urls import reverse
 from django.utils import timezone
 
-from acceso.models import Rol, Usuario
 from auditoria.models import RegistroCambio
 from tenants.models import Region, Tenant
 

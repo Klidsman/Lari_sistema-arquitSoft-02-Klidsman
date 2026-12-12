@@ -7,7 +7,6 @@ from django.db.models import Sum
 from django.urls import reverse
 from django.utils import timezone
 
-from acceso.models import Rol, Usuario
 from materiales.models import Material
 from series.models import EstadoSerie, Serie
 from stock.models import (

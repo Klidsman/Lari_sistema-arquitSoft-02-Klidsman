@@ -2,7 +2,6 @@
 
 import pytest
 
-from acceso.models import Usuario
 from auditoria.models import RegistroCambio
 from materiales.models import Material
 from materiales.services import (

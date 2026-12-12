@@ -1,7 +1,6 @@
 """Servicios de logística inversa."""
 
 import hashlib
-from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 

@@ -2,7 +2,6 @@
 
 import pytest
 from django.db import IntegrityError, transaction
-from django.test.utils import override_settings
 
 from acceso.models import Rol, Usuario
 from acceso.services import CuentaDuplicada, crear_cuenta_tenant

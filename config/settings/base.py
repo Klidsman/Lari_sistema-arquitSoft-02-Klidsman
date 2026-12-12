@@ -146,6 +146,16 @@ REDIS_URL = os.getenv("REDIS_URL", "redis://localhost:6379/0")
 CELERY_BROKER_URL = os.getenv("CELERY_BROKER_URL", REDIS_URL)
 CELERY_RESULT_BACKEND = os.getenv("CELERY_RESULT_BACKEND", REDIS_URL)
 CELERY_TASK_TIME_LIMIT = int(os.getenv("CELERY_TASK_TIME_LIMIT", "300"))
+CELERY_TASK_SOFT_TIME_LIMIT = int(os.getenv("CELERY_TASK_SOFT_TIME_LIMIT", "270"))
+# Una tarea interrumpida por una caída del worker vuelve a la cola.
+CELERY_TASK_ACKS_LATE = True
+CELERY_TASK_REJECT_ON_WORKER_LOST = True
+CELERY_WORKER_PREFETCH_MULTIPLIER = 1
+CELERY_TASK_DEFAULT_QUEUE = "general"
+CELERY_TASK_ROUTES = {
+    "acceso.tasks.*": {"queue": "correo"},
+    "asignaciones.tasks.*": {"queue": "correo"},
+}
 
 SERIE_LONGITUD = int(os.getenv("SERIE_LONGITUD", "12"))
 SERIE_PATRON = os.getenv("SERIE_PATRON", r"^[A-Z0-9]{12}$")

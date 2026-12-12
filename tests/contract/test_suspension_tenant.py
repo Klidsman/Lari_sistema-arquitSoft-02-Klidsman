@@ -3,7 +3,6 @@
 import pytest
 from django.urls import reverse
 
-from acceso.models import Usuario
 from auditoria.models import RegistroCambio
 from tenants.models import Tenant
 

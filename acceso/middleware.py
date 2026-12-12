@@ -7,7 +7,7 @@ from django.shortcuts import redirect
 
 from tenants.models import Tenant
 
-RUTAS_SIN_BD = ("/static/", "/media/")
+RUTAS_SIN_BD = ("/static/", "/media/", "/healthz/")
 
 
 def _fijar_variables_bd(tenant=None, region=None, rol=None) -> None:

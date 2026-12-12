@@ -3,7 +3,7 @@
 import pytest
 from django.urls import reverse
 
-from acceso.models import Rol, Usuario
+from acceso.models import Rol
 from acceso.services import cambiar_rol, desactivar_cuenta
 from tenants.models import Tenant
 from tenants.services import activar_tenant, suspender_tenant

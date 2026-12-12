@@ -2,7 +2,6 @@
 
 import re
 from dataclasses import dataclass, field
-from datetime import datetime
 
 from django.db import IntegrityError, transaction
 from django.utils import timezone
@@ -19,14 +18,14 @@ from series.services import (
     validar_numero,
 )
 from stock.services import (
-    incrementar_stock_tecnico,
     decrementar_stock_tecnico,
+    incrementar_stock_tecnico,
 )
 from tecnicos.models import Tecnico
 from tecnicos.services import normalizar_nif, validar_nif
 from tenants.models import Tenant
 
-from .excel import FormatoExcelInvalido, leer_excel_stock_inicial
+from .excel import leer_excel_stock_inicial
 from .models import CargaStockInicial, LineaStockInicial
 
 

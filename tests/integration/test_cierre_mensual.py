@@ -23,8 +23,8 @@ from registro_materiales.services import (
     justificar_pendiente,
     lista_chequeo,
     obtener_o_crear_orden,
-    registrar_saldo_inicial,
     reabrir_mes,
+    registrar_saldo_inicial,
 )
 from stock.models import StockTecnico
 

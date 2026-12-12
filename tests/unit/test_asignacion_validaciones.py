@@ -1,6 +1,5 @@
 """Validaciones unitarias de líneas de asignación."""
 
-from datetime import date
 
 import pytest
 
@@ -13,7 +12,7 @@ from asignaciones.services import (
     ValidacionAsignacion,
     normalizar_lineas_solicitud,
 )
-from series.models import EstadoSerie, Serie
+from series.models import EstadoSerie
 from tecnicos.models import Tecnico
 
 

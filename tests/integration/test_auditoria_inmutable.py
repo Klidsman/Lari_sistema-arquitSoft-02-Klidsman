@@ -3,7 +3,7 @@
 import pytest
 from django.db import DatabaseError, transaction
 
-from acceso.models import Rol, Usuario
+from acceso.models import Rol
 from acceso.services import cambiar_rol, desactivar_cuenta
 from auditoria.models import RegistroCambio
 from tenants.services import crear_region, suspender_tenant

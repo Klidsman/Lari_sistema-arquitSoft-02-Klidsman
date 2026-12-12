@@ -12,7 +12,6 @@ from tecnicos.models import Tecnico
 from . import services
 from .excel import FormatoExcelInvalido
 from .forms import CargaExcelForm
-from .models import CargaStockInicial, LineaStockInicial
 
 
 def _respuesta(mensaje, status):

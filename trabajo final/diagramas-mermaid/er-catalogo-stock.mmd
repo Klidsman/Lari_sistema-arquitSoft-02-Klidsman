@@ -1,0 +1,123 @@
+%% Base de datos: catálogo, técnicos, series, stock y recojos.
+erDiagram
+    REGION ||--o{ TENANT : "contiene"
+    TENANT ||--o{ TECNICO : "tiene"
+    TENANT ||--o{ SERIE : "posee"
+    TENANT ||--o{ STOCK_GENERAL : "stock"
+    TENANT ||--o{ STOCK_TECNICO : "stock"
+    TENANT ||--o{ MOVIMIENTO_TECNICO : "movimientos"
+    TENANT ||--o{ RECOJO : "recojos"
+    TENANT ||--o{ CARGA_STOCK_INICIAL : "cargas"
+    MATERIAL ||--o{ SERIE : "identifica"
+    MATERIAL ||--o{ STOCK_GENERAL : "stock"
+    MATERIAL ||--o{ STOCK_TECNICO : "stock"
+    MATERIAL ||--o{ MOVIMIENTO_TECNICO : "movimientos"
+    MATERIAL ||--o{ LINEA_RECOJO : "recogido"
+    MATERIAL ||--o{ LINEA_STOCK_INICIAL : "cargado"
+    TECNICO ||--o{ STOCK_TECNICO : "custodia"
+    TECNICO |o--o{ SERIE : "custodia"
+    TECNICO ||--o{ MOVIMIENTO_TECNICO : "movimientos"
+    TECNICO ||--o{ LINEA_STOCK_INICIAL : "cargado"
+    RECOJO ||--o{ LINEA_RECOJO : "detalle"
+    CARGA_STOCK_INICIAL ||--o{ LINEA_STOCK_INICIAL : "detalle"
+    SERIE |o--o{ LINEA_RECOJO : "recogida"
+    SERIE |o--o| LINEA_STOCK_INICIAL : "stock inicial"
+
+    REGION {
+        int id PK
+        string codigo UK
+        string nombre
+    }
+    TENANT {
+        int id PK
+        string codigo UK
+        string nombre
+        int region_id FK
+    }
+    MATERIAL {
+        int id PK
+        string codigo UK
+        string descripcion
+        string lote
+        boolean es_seriado
+        boolean activo
+    }
+    TECNICO {
+        int id PK
+        int tenant_id FK
+        string nif UK
+        string nombre
+        boolean activo
+    }
+    SERIE {
+        int id PK
+        string numero UK
+        int tenant_id FK
+        int region_id FK
+        int material_id FK
+        string lote
+        string estado
+        int tecnico_id FK
+        datetime asignada_en
+    }
+    STOCK_GENERAL {
+        int id PK
+        int tenant_id FK
+        int material_id FK
+        int cantidad
+    }
+    STOCK_TECNICO {
+        int id PK
+        int tenant_id FK
+        int tecnico_id FK
+        int material_id FK
+        int cantidad
+    }
+    MOVIMIENTO_TECNICO {
+        int id PK
+        int tenant_id FK
+        int tecnico_id FK
+        int material_id FK
+        int cantidad
+        string tipo
+        string referencia
+        datetime creado_en
+    }
+    RECOJO {
+        int id PK
+        int tenant_id FK
+        int region_id FK
+        string nombre
+        date fecha
+        string estado
+        datetime anulado_en
+        text motivo_anulacion
+    }
+    LINEA_RECOJO {
+        int id PK
+        int tenant_id FK
+        int recojo_id FK
+        int material_id FK
+        string lote
+        int serie_id FK
+        int cantidad
+    }
+    CARGA_STOCK_INICIAL {
+        int id PK
+        int tenant_id FK
+        int region_id FK
+        datetime fecha
+        string metodo
+        string archivo_nombre
+        string archivo_hash
+    }
+    LINEA_STOCK_INICIAL {
+        int id PK
+        int tenant_id FK
+        int carga_id FK
+        int tecnico_id FK
+        int material_id FK
+        string lote
+        int serie_id FK
+        int cantidad
+    }
