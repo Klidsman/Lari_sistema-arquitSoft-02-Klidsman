@@ -1,7 +1,9 @@
 """Servicios del catálogo de materiales."""
 
+import hashlib
 import re
 
+from django.core.cache import cache
 from django.db import IntegrityError, transaction
 from django.db.models import Q
 
@@ -9,9 +11,6 @@ from acceso.models import Rol
 from auditoria.services import registrar_cambio
 
 from .models import Material
-
-import hashlib
-from django.core.cache import cache
 
 PATRON_CODIGO = re.compile(r"^[0-9]{11}$")
 TIPOS = {"SERIADO", "NO_SERIADO"}
