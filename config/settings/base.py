@@ -210,6 +210,8 @@ CACHES = {
         "LOCATION": os.getenv("REDIS_CACHE_URL", "redis://localhost:6379/1"),
         "OPTIONS": {
             "CLIENT_CLASS": "django_redis.client.DefaultClient",
+            # Si ElastiCache/Redis cae, la app sigue operando sin caché.
+            "IGNORE_EXCEPTIONS": True,
         },
         "KEY_PREFIX": "lari",
     }

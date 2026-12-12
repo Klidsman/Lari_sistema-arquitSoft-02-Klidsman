@@ -157,6 +157,7 @@ def _reactivar_material(material: Material, limpios, usuario) -> Material:
             usuario,
         )
 
+    invalidar_lista_materiales()
     return bloqueado
 
 
@@ -193,6 +194,7 @@ def crear_material(datos, usuario) -> Material:
             return _reactivar_material(existente, limpios, usuario)
         raise MaterialDuplicado from exc
 
+    invalidar_lista_materiales()
     return material
 
 
@@ -259,6 +261,7 @@ def dar_de_baja_material(material: Material, usuario) -> Material:
             usuario,
         )
 
+    invalidar_lista_materiales()
     return bloqueado
 
 
@@ -351,22 +354,29 @@ def actualizar_material(material: Material, cambios, usuario) -> Material:
             )
             auditar_cambios_material(bloqueado, cambios_auditoria, usuario)
 
+    invalidar_lista_materiales()
     return bloqueado
 
     
 TIMEOUT_LISTA = 300
 
 
-def _version_lista(tenant_id):
-    clave = f"tenant:{tenant_id}:materiales:version"
+def _version_lista(tenant_id=None):
+    # El catálogo es global (igual para todos los tenants): una sola versión
+    # global invalida el listado cacheado de todos al cambiar un material.
+    clave = "materiales:version"
     cache.add(clave, 1, timeout=None)  # crea la versión si no existe
     return cache.get(clave, 1)
 
 
-def invalidar_lista_materiales(tenant_id):
-    clave = f"tenant:{tenant_id}:materiales:version"
+def invalidar_lista_materiales(tenant_id=None):
+    clave = "materiales:version"
     cache.add(clave, 1, timeout=None)
-    cache.incr(clave)  # las claves con la versión vieja dejan de usarse
+    try:
+        cache.incr(clave)  # las claves con la versión vieja dejan de usarse
+    except ValueError:
+        # La clave pudo expirar/ser borrada: se reinicia la versión.
+        cache.set(clave, 2, timeout=None)
 
 
 def lista_materiales_cacheada(tenant_id, q=""):
