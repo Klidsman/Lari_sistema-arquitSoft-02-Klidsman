@@ -280,7 +280,8 @@ gracias a `IGNORE_EXCEPTIONS: True`. Las peticiones serán algo más lentas, per
 1. **La caché nunca es la fuente de verdad.** Si se pierde, el sistema debe seguir
    funcionando (por eso el `IGNORE_EXCEPTIONS`).
 2. **La clave incluye el tenant** cuando el dato es por tenant. El catálogo de materiales es
-   global, pero igual se usa una versión por tenant para evitar compartir filas entre ellos.
+   global, así que comparte una sola clave de versión (`materiales:version`), pero el listado
+   cacheado sigue llevando `tenant_id` en su clave para no mezclar filas entre tenants.
 3. **Todo dato cacheado tiene vencimiento e invalidación.** El listado usa `TIMEOUT_LISTA`
    (300 s) y se invalida al escribir.
 
