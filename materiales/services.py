@@ -10,6 +10,9 @@ from auditoria.services import registrar_cambio
 
 from .models import Material
 
+import hashlib
+from django.core.cache import cache
+
 PATRON_CODIGO = re.compile(r"^[0-9]{11}$")
 TIPOS = {"SERIADO", "NO_SERIADO"}
 
@@ -350,3 +353,46 @@ def actualizar_material(material: Material, cambios, usuario) -> Material:
             auditar_cambios_material(bloqueado, cambios_auditoria, usuario)
 
     return bloqueado
+
+    
+TIMEOUT_LISTA = 300
+
+
+def _version_lista(tenant_id):
+    clave = f"tenant:{tenant_id}:materiales:version"
+    cache.add(clave, 1, timeout=None)  # crea la versión si no existe
+    return cache.get(clave, 1)
+
+
+def invalidar_lista_materiales(tenant_id):
+    clave = f"tenant:{tenant_id}:materiales:version"
+    cache.add(clave, 1, timeout=None)
+    cache.incr(clave)  # las claves con la versión vieja dejan de usarse
+
+
+def lista_materiales_cacheada(tenant_id, q=""):
+    q = (q or "").strip()
+    q_hash = hashlib.sha256(q.encode()).hexdigest()[:16]
+    clave = f"tenant:{tenant_id}:materiales:v{_version_lista(tenant_id)}:q:{q_hash}"
+
+    filas = cache.get(clave)
+    if filas is None:
+        datos = buscar_materiales(q).values(
+            "pk", "codigo", "descripcion", "lote", "tipo",
+            "creado_en", "creado_por__email",
+        )
+        # Reconstruye la forma que espera la plantilla: material.creado_por.email
+        filas = [
+            {
+                "pk": d["pk"],
+                "codigo": d["codigo"],
+                "descripcion": d["descripcion"],
+                "lote": d["lote"],
+                "tipo": d["tipo"],
+                "creado_en": d["creado_en"],
+                "creado_por": {"email": d["creado_por__email"]},
+            }
+            for d in datos
+        ]
+        cache.set(clave, filas, timeout=TIMEOUT_LISTA)
+    return filas
