@@ -4,10 +4,10 @@ import unicodedata
 from dataclasses import dataclass, field
 from io import BytesIO
 from pathlib import Path
+from zipfile import BadZipFile
 
 import openpyxl
 from openpyxl.utils.exceptions import InvalidFileException
-from zipfile import BadZipFile
 
 
 class FormatoInvalido(Exception):
@@ -115,8 +115,8 @@ def leer_reporte(archivo):
         libro = openpyxl.load_workbook(
             BytesIO(contenido), read_only=True, data_only=True
         )
-    except (InvalidFileException, BadZipFile, KeyError, OSError, ValueError):
-        raise FormatoInvalido
+    except (InvalidFileException, BadZipFile, KeyError, OSError, ValueError) as exc:
+        raise FormatoInvalido from exc
 
     try:
         if "GENERAL" not in libro.sheetnames:
@@ -126,7 +126,7 @@ def leer_reporte(archivo):
         try:
             encabezados = next(filas_crudas)
         except StopIteration:
-            raise ColumnasFaltantes
+            raise ColumnasFaltantes from None
 
         indices = {}
         columnas = []

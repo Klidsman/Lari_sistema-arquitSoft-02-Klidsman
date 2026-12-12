@@ -5,7 +5,6 @@ import io
 from pathlib import Path
 
 import openpyxl
-from django.core.exceptions import ValidationError
 
 COLUMNAS = {
     "material": "Material",

@@ -1,7 +1,7 @@
 """Vistas de traspasos del tenant."""
 
-from datetime import date
 import uuid
+from datetime import date
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
@@ -31,7 +31,7 @@ def _respuesta(mensaje, status):
 def _tenant_o_error(request):
     try:
         return services.validar_cuenta_tenant(request.usuario), None
-    except (services.PermisoDenegado,) as exc:
+    except services.PermisoDenegado as exc:
         return None, _respuesta(str(exc), 403)
 
 

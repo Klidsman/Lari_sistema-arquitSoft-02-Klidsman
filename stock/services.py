@@ -1,8 +1,8 @@
 """Servicios fundacionales de stock."""
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
-from django.db import IntegrityError, transaction
+from django.db import transaction
 from django.db.models import Sum
 from django.utils import timezone
 
@@ -231,7 +231,7 @@ def registrar_movimiento_tecnico(
 def calcular_reservado(tenant, material) -> int:
     """Suma líneas no seriadas de asignaciones ENVIADA, si 006 está instalada."""
     try:
-        from asignaciones.models import LineaAsignacion, SolicitudAsignacion
+        from asignaciones.models import LineaAsignacion
     except (ImportError, LookupError):
         return 0
 

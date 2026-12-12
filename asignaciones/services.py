@@ -19,7 +19,7 @@ from stock.services import obtener_stock_general
 from tecnicos.models import Tecnico
 from tenants.models import Tenant
 
-from .excel import ExcelAsignacionInvalido, generar_excel_solicitud
+from .excel import generar_excel_solicitud
 from .models import EstadoSolicitud, LineaAsignacion, SolicitudAsignacion
 
 

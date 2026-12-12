@@ -24,6 +24,7 @@ media/
 .env
 .env.*
 !.env.example
+!.env.ejemplo
 
 # Respaldos y temporales
 backups/
@@ -47,3 +48,6 @@ Thumbs.db
 .github/skills/
 .opencode/skills/impeccable/
 .opencode/commands/impeccable.md
+# Volcados de base de datos (nunca al repositorio)
+*.dump
+*.dump.enc

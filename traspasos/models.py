@@ -33,7 +33,8 @@ class SolicitudTraspaso(models.Model):
     motivo_rechazo = models.TextField(blank=True, default="")
     excel_ruta = models.CharField(max_length=255, blank=True, default="")
     excel_hash = models.CharField(max_length=64, blank=True, default="")
-    clave_idempotencia = models.CharField(
+    # Opcional y único: null distingue "sin clave" de una cadena vacía.
+    clave_idempotencia = models.CharField(  # noqa: DJ001
         max_length=64, null=True, blank=True
     )
     creado_por = models.ForeignKey(

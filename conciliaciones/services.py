@@ -5,12 +5,11 @@ import json
 import re
 import uuid
 from dataclasses import dataclass, field
-from io import BytesIO
 from pathlib import Path
 
 from django.conf import settings
 from django.db import IntegrityError, transaction
-from django.db.models import Q, Sum
+from django.db.models import Q
 from django.utils import timezone
 
 from acceso.models import Rol
@@ -28,9 +27,7 @@ from tenants.models import Tenant
 
 from .excel import (
     CantidadInvalida,
-    ColumnasFaltantes,
     FormatoInvalido,
-    HojaGeneralAusente,
     leer_reporte,
 )
 from .models import (

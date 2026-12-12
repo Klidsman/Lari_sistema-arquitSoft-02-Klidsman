@@ -7,8 +7,40 @@ markers = [
     "postgresql: requiere una base PostgreSQL real (sin SQLite)",
 ]
 
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = [".venv", ".agents", "media", "staticfiles", "**/migrations/*"]
+
+[tool.ruff.lint]
+# Reglas activas desde el primer día. E501 y el estilo de una línea se dejan
+# fuera para no mezclar este cambio con un reformateo masivo del repositorio.
+select = ["E4", "E7", "E9", "F", "I", "B", "UP", "DJ"]
+ignore = ["E501", "E701", "E702", "E731", "E741"]
+
+[tool.ruff.lint.per-file-ignores]
+# En pruebas es habitual crear objetos por su efecto en la base y usar
+# aserciones amplias de excepción; no son defectos de la aplicación.
+"tests/**" = ["B007", "B017", "F841"]
+
 [tool.coverage.run]
-source = ["tenants", "acceso", "auditoria"]
+source = [
+    "acceso",
+    "asignaciones",
+    "auditoria",
+    "conciliaciones",
+    "logistica_inversa",
+    "materiales",
+    "recojos",
+    "registro_materiales",
+    "reportes",
+    "series",
+    "stock",
+    "stock_inicial",
+    "tecnicos",
+    "tenants",
+    "traspasos",
+]
 omit = [
     "*/migrations/*",
     "*/tests/*",
@@ -18,3 +50,46 @@ omit = [
 [tool.coverage.report]
 show_missing = true
 skip_covered = true
+
+# Contratos de arquitectura: la lógica de negocio vive en services.py y nunca
+# depende de la capa web (vistas o formularios).
+[tool.importlinter]
+root_packages = [
+    "acceso",
+    "asignaciones",
+    "auditoria",
+    "conciliaciones",
+    "logistica_inversa",
+    "materiales",
+    "recojos",
+    "registro_materiales",
+    "reportes",
+    "series",
+    "stock",
+    "stock_inicial",
+    "tecnicos",
+    "tenants",
+    "traspasos",
+]
+
+[[tool.importlinter.contracts]]
+name = "Los servicios no dependen de la capa web"
+type = "forbidden"
+source_modules = [
+    "acceso.services",
+    "asignaciones.services",
+    "auditoria.services",
+    "conciliaciones.services",
+    "logistica_inversa.services",
+    "materiales.services",
+    "recojos.services",
+    "registro_materiales.services",
+    "reportes.services",
+    "series.services",
+    "stock.services",
+    "stock_inicial.services",
+    "tecnicos.services",
+    "tenants.services",
+    "traspasos.services",
+]
+forbidden_modules = ["*.views", "*.forms"]

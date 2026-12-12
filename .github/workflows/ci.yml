@@ -52,7 +52,6 @@ jobs:
       TEST_DATABASE_NAME: test_lari
       REDIS_URL: redis://localhost:6379/0
       EMAIL_BACKEND: django.core.mail.backends.locmem.EmailBackend
-      TOTP_ENCRYPTION_KEY: MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDA=
 
     steps:
       - name: Checkout
@@ -72,6 +71,15 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements-dev.txt
 
+      - name: Lint (Ruff)
+        run: ruff check .
+
+      - name: Contratos de arquitectura
+        run: lint-imports
+
+      - name: Auditar dependencias
+        run: pip-audit -r requirements.txt
+
       - name: Comprobar configuración
         run: python manage.py check
 
@@ -85,4 +93,4 @@ jobs:
         run: python manage.py migrate --check
 
       - name: Ejecutar pruebas
-        run: python -m pytest -q
+        run: python -m pytest -q --cov --cov-report=term-missing
