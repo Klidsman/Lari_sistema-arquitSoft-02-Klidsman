@@ -28,7 +28,7 @@ click-repl==0.4.1
     # via celery
 dj-database-url==2.3.0
     # via -r requirements.in
-django==5.2.19
+django==5.2.20
     # via
     #   -r requirements.in
     #   dj-database-url
