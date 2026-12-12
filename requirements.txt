@@ -7,6 +7,8 @@
 amqp==5.4.2
     # via kombu
 asgiref==3.13.0
+django-redis==5.4.0
+    # via -r requirements.in
     # via django
 billiard==4.3.2
     # via celery

@@ -203,3 +203,14 @@ REGISTRO_MESES_PROMEDIO = int(os.getenv("REGISTRO_MESES_PROMEDIO", "3"))
 REGISTRO_BACKUP_REQUERIDO = (
     os.getenv("REGISTRO_BACKUP_REQUERIDO", "True") == "True"
 )
+
+CACHES = {
+    "default": {
+        "BACKEND": "django_redis.cache.RedisCache",
+        "LOCATION": os.getenv("REDIS_CACHE_URL", "redis://localhost:6379/1"),
+        "OPTIONS": {
+            "CLIENT_CLASS": "django_redis.client.DefaultClient",
+        },
+        "KEY_PREFIX": "lari",
+    }
+}
