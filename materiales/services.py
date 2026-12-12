@@ -377,17 +377,18 @@ def lista_materiales_cacheada(tenant_id, q=""):
     filas = cache.get(clave)
     if filas is None:
         datos = buscar_materiales(q).values(
-            "pk", "codigo", "descripcion", "lote", "tipo",
+            "pk", "codigo", "descripcion", "lote", "es_seriado",
             "creado_en", "creado_por__email",
         )
         # Reconstruye la forma que espera la plantilla: material.creado_por.email
+        # `tipo` es una propiedad de Python, no una columna: se deriva de es_seriado.
         filas = [
             {
                 "pk": d["pk"],
                 "codigo": d["codigo"],
                 "descripcion": d["descripcion"],
                 "lote": d["lote"],
-                "tipo": d["tipo"],
+                "tipo": "SERIADO" if d["es_seriado"] else "NO_SERIADO",
                 "creado_en": d["creado_en"],
                 "creado_por": {"email": d["creado_por__email"]},
             }
