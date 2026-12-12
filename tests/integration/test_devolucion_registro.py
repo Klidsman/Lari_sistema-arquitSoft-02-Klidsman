@@ -6,7 +6,6 @@ import pytest
 from django.utils import timezone
 
 from auditoria.models import RegistroCambio
-from logistica_inversa.models import Devolucion
 from logistica_inversa.services import (
     FechaInvalida,
     NoEncontrado,

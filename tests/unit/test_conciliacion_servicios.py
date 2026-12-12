@@ -1,11 +1,9 @@
 """Restricciones de modelos y clasificación de técnicos de conciliación."""
 
-from datetime import date
 from types import SimpleNamespace
 
 import pytest
 from django.db import IntegrityError, transaction
-from django.utils import timezone
 
 from acceso.models import Usuario
 from conciliaciones import services
@@ -13,11 +11,9 @@ from conciliaciones.models import (
     Conciliacion,
     DiferenciaCantidad,
     DiferenciaSerie,
-    EstadoConciliacion,
     MaterialNoCatalogado,
     TipoDiferenciaSerie,
 )
-from series.models import EstadoSerie, Serie
 from tenants.models import Region, Tenant
 
 

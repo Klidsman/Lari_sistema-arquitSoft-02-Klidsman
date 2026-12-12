@@ -170,8 +170,8 @@ def test_varios_materiales_y_series_agregan_por_material(
     almacen,
     stock_general,
 ):
-    from tecnicos.models import Tecnico
     from series.models import Serie
+    from tecnicos.models import Tecnico
 
     segundo = Tecnico.objects.create(
         tenant=tenant,

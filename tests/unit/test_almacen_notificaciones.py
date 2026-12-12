@@ -61,8 +61,8 @@ def test_evento_solicitud_enviada_incluye_totales_y_pendientes(
 ):
     from datetime import date
 
-    from stock.models import StockGeneral
     from asignaciones.services import crear_y_enviar_solicitud
+    from stock.models import StockGeneral
 
     StockGeneral.objects.create(
         tenant=tenant, material=material_no_seriado, cantidad=10

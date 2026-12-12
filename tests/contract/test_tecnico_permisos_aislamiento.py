@@ -5,8 +5,8 @@ from django.test import Client
 from django.urls import reverse
 
 from acceso.models import Usuario
-from tenants.models import Tenant
 from tecnicos.models import Tecnico
+from tenants.models import Tenant
 
 
 def _cliente(usuario):

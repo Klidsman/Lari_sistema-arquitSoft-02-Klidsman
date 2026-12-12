@@ -8,7 +8,6 @@ from django.utils import timezone
 from auditoria.models import RegistroCambio
 from recojos.models import EstadoRecojo, Recojo
 from recojos.services import (
-    AnulacionNoPermitida,
     PlazoAnulacionVencido,
     anular_recojo,
     crear_recojo,

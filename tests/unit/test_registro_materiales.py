@@ -24,7 +24,6 @@ from registro_materiales.services import (
     validar_periodo,
 )
 
-
 # --- T009: validadores y cálculos ---------------------------------------
 
 

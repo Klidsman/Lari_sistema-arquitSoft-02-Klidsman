@@ -7,7 +7,6 @@ import pytest
 from django.conf import settings
 from django.utils import timezone
 
-from logistica_inversa.models import Devolucion, LineaDevolucion
 from logistica_inversa.services import (
     HashNoCoincide,
     registrar_devolucion,

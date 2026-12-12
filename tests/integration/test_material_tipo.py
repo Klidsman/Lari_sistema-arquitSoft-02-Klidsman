@@ -4,7 +4,6 @@ import pytest
 from django.urls import reverse
 
 from auditoria.models import RegistroCambio
-from materiales.models import Material
 
 
 @pytest.mark.django_db

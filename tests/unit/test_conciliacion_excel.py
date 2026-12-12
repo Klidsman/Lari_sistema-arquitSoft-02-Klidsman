@@ -14,7 +14,7 @@ from conciliaciones.excel import (
     HojaGeneralAusente,
     leer_reporte,
 )
-from tests.reportes import archivo_xlsx, crear_xlsx
+from tests.reportes import crear_xlsx
 
 
 def test_lee_hoja_general_y_normaliza_encabezados():

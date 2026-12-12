@@ -7,7 +7,6 @@ import pytest
 from django.conf import settings
 from django.urls import reverse
 
-from series.models import EstadoSerie
 from stock.models import StockTecnico
 from tecnicos.models import Tecnico
 from traspasos.models import EstadoTraspaso, SolicitudTraspaso

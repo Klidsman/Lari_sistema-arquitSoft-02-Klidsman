@@ -3,7 +3,6 @@
 import pytest
 from django.db import IntegrityError, transaction
 
-from acceso.models import Rol, Usuario
 from auditoria.models import RegistroCambio
 from tenants.models import Almacen, Region
 from tenants.services import (

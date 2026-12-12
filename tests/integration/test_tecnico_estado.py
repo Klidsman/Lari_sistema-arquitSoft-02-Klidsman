@@ -3,7 +3,6 @@
 import pytest
 
 from acceso.models import Usuario
-from tenants.models import Tenant
 from tecnicos.models import Tecnico
 from tecnicos.services import (
     TenantSuspendido,
@@ -12,6 +11,7 @@ from tecnicos.services import (
     tecnicos_para_operacion,
     tecnicos_para_reporte,
 )
+from tenants.models import Tenant
 
 
 @pytest.mark.django_db

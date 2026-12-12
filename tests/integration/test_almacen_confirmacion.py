@@ -13,9 +13,9 @@ from asignaciones.almacen_services import (
 )
 from asignaciones.models import EstadoSolicitud
 from asignaciones.services import crear_y_enviar_solicitud
-from tenants.models import Almacen, Region
-from series.models import EstadoSerie, Serie
+from series.models import EstadoSerie
 from stock.models import StockGeneral, StockTecnico
+from tenants.models import Almacen, Region
 
 
 def _enviada(usuario_tenant, tenant, tecnico, material, serie=None, cantidad=None):
