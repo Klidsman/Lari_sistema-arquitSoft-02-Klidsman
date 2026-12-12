@@ -1,6 +1,7 @@
 """Rendimiento: listado y fragmento sin N+1."""
 
 import pytest
+from django.core.cache import cache
 from django.db import connection
 from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
@@ -20,6 +21,11 @@ def _crear(usuario, cantidad, desde=0):
 
 
 def _contar_consultas(cliente, url, datos=None):
+    # Se mide siempre con el caché frío: el listado usa caché y, si no se
+    # limpia, la segunda petición se sirve del caché y el conteo de consultas
+    # (que solo captura SQL) ya no es comparable. Así ambas mediciones
+    # consultan la BD y el test sigue validando que no haya N+1.
+    cache.clear()
     with CaptureQueriesContext(connection) as contexto:
         respuesta = cliente.get(url, datos or {})
     assert respuesta.status_code == 200
