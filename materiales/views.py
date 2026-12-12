@@ -31,16 +31,18 @@ def _error(request, plantilla, mensaje, status, contexto=None):
 
 
 def _contexto_lista(request):
-    materiales = services.buscar_materiales(
-        request.GET.get("q", "")
-    ).select_related("creado_por")
+    q = request.GET.get("q", "")
+    if request.tenant is not None:
+        materiales = services.lista_materiales_cacheada(request.tenant.pk, q)
+    else:
+        # Sin tenant no se usa caché compartido
+        materiales = services.buscar_materiales(q).select_related("creado_por")
     pagina = Paginator(materiales, 50).get_page(request.GET.get("page"))
     return {
         "pagina": pagina,
         "materiales": pagina.object_list,
-        "q": request.GET.get("q", ""),
+        "q": q,
     }
-
 
 @login_required
 @require_GET

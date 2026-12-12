@@ -4,6 +4,7 @@
 #
 #    pip-compile --no-emit-index-url --no-emit-trusted-host requirements-dev.in
 #
+
 amqp==5.4.2
     # via kombu
 asgiref==3.13.0
@@ -58,6 +59,7 @@ django==5.2.20
     # via
     #   -r requirements.in
     #   dj-database-url
+django-redis==5.4.0
 et-xmlfile==2.0.0
     # via openpyxl
 filelock==4.3.3
