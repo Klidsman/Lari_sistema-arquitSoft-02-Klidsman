@@ -1,5 +1,8 @@
 # Guía: CI con GitHub Actions
 
+> **Nota:** esta guía describe la primera versión del CI. La versión vigente, con Ruff,
+> contratos de arquitectura, `pip-audit` y cobertura, está en `trabajo final/cicd.md`.
+
 Esta guía explica cómo activar integración continua para el proyecto Lari usando GitHub Actions.
 El CI valida que el proyecto arranque, que las migraciones estén completas y que toda la suite de
 pruebas pase sobre **PostgreSQL real** y **Redis**, tal como exige la constitución del proyecto.

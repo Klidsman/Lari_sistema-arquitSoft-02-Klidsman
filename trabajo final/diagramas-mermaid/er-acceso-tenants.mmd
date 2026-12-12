@@ -1,0 +1,66 @@
+%% Base de datos: acceso, tenants y auditoría.
+erDiagram
+    REGION ||--|| ALMACEN : "tiene"
+    REGION ||--o{ TENANT : "contiene"
+    REGION |o--o{ USUARIO : "alcance"
+    TENANT |o--o{ USUARIO : "agrupa"
+    USUARIO ||--o{ INVITACION : "recibe"
+    USUARIO ||--o{ INVITACION : "crea"
+    USUARIO ||--o{ REGISTRO_CAMBIO : "audita"
+    TENANT |o--o{ REGISTRO_CAMBIO : "contexto"
+
+    REGION {
+        int id PK
+        string codigo UK
+        string nombre
+        boolean activa
+        int creado_por_id FK
+    }
+    ALMACEN {
+        int id PK
+        int region_id FK
+        string centro
+        string codigo_almacen
+        string buzon
+        boolean activo
+    }
+    TENANT {
+        int id PK
+        string codigo UK
+        string nombre
+        int region_id FK
+        string estado
+        boolean stock_inicial_cargado
+        datetime fecha_stock_inicial
+    }
+    USUARIO {
+        int id PK
+        string email UK
+        string rol
+        int tenant_id FK
+        int region_id FK
+        boolean is_active
+        int version_sesion
+    }
+    INVITACION {
+        int id PK
+        int usuario_id FK
+        string tipo
+        string token_hash UK
+        string correo
+        datetime expira_en
+        datetime usada_en
+        datetime revocada_en
+        int creada_por_id FK
+    }
+    REGISTRO_CAMBIO {
+        int id PK
+        int tenant_id FK
+        string entidad
+        int entidad_id
+        string campo
+        text valor_anterior
+        text valor_nuevo
+        int usuario_id FK
+        datetime fecha
+    }
